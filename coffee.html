@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Mood | Coffee, desserts and snacks in Cairo</title>
+  <meta name="description" content="Coffee Mood is a neighbourhood coffee shop. Browse the menu of hot coffee, cold drinks, desserts and snacks, and send your order on WhatsApp.">
+  <meta name="theme-color" content="#17100d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash */
+    try {
+      var t = localStorage.getItem("cm-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="coffee.css">
+  <script src="coffee.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#menu">Skip to the menu</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Coffee Mood, back to top">Coffee Mood</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light mode">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM4 11a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h1Zm17 0a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2h1ZM6.3 5.3a1 1 0 0 1 1.4 0l.7.7A1 1 0 0 1 7 7.4l-.7-.7a1 1 0 0 1 0-1.4Zm10.3 10.3a1 1 0 0 1 1.4 0l.7.7a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4ZM17.7 5.3a1 1 0 0 1 0 1.4l-.7.7A1 1 0 1 1 15.6 6l.7-.7a1 1 0 0 1 1.4 0ZM7.4 15.6a1 1 0 0 1 0 1.4l-.7.7a1 1 0 1 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Z"/></svg>
+        </button>
+        <a class="btn btn-small" href="#menu">Order now</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 7a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm0 5a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm1 4a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Good coffee, ready when your morning is.</h1>
+          <p class="lead">Espresso pulled to order, cold drinks that stay cold, and pastries baked before we open. Pick what you like and send your order straight to us on WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#menu">See the menu</a>
+            <a class="btn btn-ghost" href="#visit">Find us</a>
+          </div>
+          <p class="hero-hours">Open every day, 7:00 to 23:00</p>
+        </div>
+        <figure class="hero-art">
+          <img src="images/hero.jpg" width="980" height="774" alt="A white cup of cappuccino on a saucer, surrounded by roasted coffee beans" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="menuTitle">The menu</h2>
+          <p>Tap the plus to build your order. We'll total it for you.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+        <ul class="menu-list" id="menuList" role="tabpanel" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="storyTitle">
+      <div class="wrap story-grid">
+        <div>
+          <h2 id="storyTitle">A small shop with a slow routine.</h2>
+          <p>Coffee Mood started with one idea: a cup should taste the same on a rushed Tuesday as on a quiet Friday. We keep the menu short, make everything to order, and bake in the morning so the croissants are warm when you arrive.</p>
+        </div>
+        <ul class="facts">
+          <li>
+            <h3>Made to order</h3>
+            <p>Every drink is prepared when you ask for it, never held in a jug.</p>
+          </li>
+          <li>
+            <h3>Baked each morning</h3>
+            <p>Croissants, muffins and brownies come out of the oven before the doors open.</p>
+          </li>
+          <li>
+            <h3>Order from your seat</h3>
+            <p>Build your order on this page and send it on WhatsApp. No app, no account.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap visit-grid">
+        <div>
+          <h2 id="visitTitle">Come by, or order ahead.</h2>
+          <p>Find us in Cairo, Egypt. Message us before you arrive and your order will be ready at the counter.</p>
+          <a class="btn" id="waContact" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </div>
+        <dl class="hours">
+          <div><dt>Saturday to Thursday</dt><dd>7:00 to 23:00</dd></div>
+          <div><dt>Friday</dt><dd>9:00 to 00:00</dd></div>
+          <div><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Coffee Mood. All rights reserved.</p>
+      <p class="demo-note">Demo website designed and built by Mostafa Mahmoud.</p>
+    </div>
+  </footer>
+
+  <aside class="order-bar" id="orderBar" hidden aria-label="Your order">
+    <div class="order-info">
+      <strong id="orderCount">0 items</strong>
+      <span id="orderTotal">$0.00</span>
+    </div>
+    <div class="order-actions">
+      <button class="btn btn-ghost btn-small" id="clearOrder" type="button">Clear</button>
+      <a class="btn btn-small" id="sendOrder" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+    </div>
+  </aside>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5.6 5.3 12.3a1 1 0 0 0 1.4 1.4L11 9.4V19a1 1 0 1 0 2 0V9.4l4.3 4.3a1 1 0 0 0 1.4-1.4L12 5.6Z"/></svg>
+  </button>
+</body>
+</html>
